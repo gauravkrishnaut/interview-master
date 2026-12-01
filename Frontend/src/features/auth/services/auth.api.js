@@ -1,11 +1,7 @@
-import axios from "axios"
-
-
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL || "",
+    baseURL: "https://interview-master-3gcw.onrender.com",
     withCredentials: true
 })
-
 export async function register({ username, email, password }) {
 
     try {
