@@ -12,22 +12,18 @@ app.use(cors({
     credentials: true
 }))
 
-app.options('*', cors({
-    origin: true,
-    credentials: true
-}))
-
-/* require all the routes here */
 const authRouter = require("./routes/auth.routes")
 const interviewRouter = require("./routes/interview.routes")
 
-
-/* using all the routes here */
 app.use("/api/auth", authRouter)
 app.use("/api/interview", interviewRouter)
 
 app.get('/', (req, res) => {
-    res.json({ status: 'OK', message: 'Interview AI Backend is running!', endpoints: ['/api/auth', '/api/interview'] })
+    res.json({
+        status: 'OK',
+        message: 'Interview AI Backend is running!',
+        endpoints: ['/api/auth', '/api/interview']
+    })
 })
 
 module.exports = app
